@@ -1,0 +1,10 @@
+{
+  "cli": { "appVersionSource": "local" },
+  "build": {
+    "production": {
+      "environment": "production",
+      "env": { "EXPO_PUBLIC_TEST_BUILD": "0" },
+      "android": { "buildType": "apk" }
+    }
+  }
+}
