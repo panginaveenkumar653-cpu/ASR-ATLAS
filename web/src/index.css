@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+@import './fonts.css';
+
+/* The only colours in the app. Tailwind's own palette is switched off.
+   Contrast on white: text needs 4.5:1, icons and map lines need 3:1. src/lib/tokens.test.ts checks this. */
+@theme static { /* static: the map reads these too */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #1b2a23;
+  --color-muted: #51605a;
+  --color-line: #d3dbd7;
+  --color-field: #78877f; /* border of inputs */
+  --color-ground: #f4f7f5; /* table headings and hover */
+
+  --color-brand: #14573f;
+  --color-in-progress: #1769c2;
+  --color-halted: #c62828;
+  --color-not-started: #555555;
+  /* Darker than first given, which reached only 2.3 to 2.7:1. For icons, borders and map lines, not text. */
+  --color-existing: #5f8f7a; /* was #8DB3A2 */
+  --color-other-road: #96794f; /* was #B49B78 */
+  --color-suspected: #b27f00; /* was #DFA000 */
+
+  --radius-*: initial;
+  --radius: 4px;
+  /* One font holds both Latin and Telugu letters. */
+  --font-sans: 'ATLAS Sans', system-ui, sans-serif;
+}
+
+@layer base {
+  body { @apply bg-white text-ink; font-size: 0.9375rem; line-height: 1.5; }
+  a { @apply text-brand underline underline-offset-2; }
+  h1 { @apply text-xl font-semibold; }
+  h2 { @apply text-base font-semibold; }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-in-progress); outline-offset: 2px; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded border border-field bg-white px-3 font-medium text-ink no-underline;
+  &:hover:not(:disabled) { @apply bg-ground; }
+  &:disabled { @apply bg-ground text-muted; }
+}
+@utility btn-primary {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded border border-brand bg-brand px-3 font-medium text-white no-underline;
+  &:hover:not(:disabled) { @apply underline; }
+  &:disabled { @apply opacity-70; }
+}
+@utility field {
+  @apply min-h-11 w-full rounded border border-field bg-white px-2 text-ink;
+}
+
+/* A4 paper. Only what a reader needs: no buttons, no menus, and no row cut in two. */
+@page { size: A4; margin: 12mm; }
+@media print {
+  body { font-size: 10pt; }
+  .btn, .btn-primary { display: none !important; }
+  * { print-color-adjust: exact; }
+  h1, h2, h3, legend { break-after: avoid; }
+  li, tr, figure, dl { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
