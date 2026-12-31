@@ -1,0 +1,9 @@
+node_modules/
+.env
+data/
+photos/
+backups/
+*.dump
+*.geojson
+*.csv
+manifest.json

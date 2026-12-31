@@ -1,0 +1,27 @@
+FROM node:24-bookworm-slim
+
+WORKDIR /app
+ENV NODE_ENV=production
+ENV PATH="/opt/photo-venv/bin:${PATH}"
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 python3-venv \
+    && rm -rf /var/lib/apt/lists/* \
+    && python3 -m venv /opt/photo-venv
+
+COPY opencv-worker/requirements.txt /tmp/photo-requirements.txt
+RUN /opt/photo-venv/bin/pip install --no-cache-dir -r /tmp/photo-requirements.txt
+
+COPY package*.json ./
+RUN npm ci --omit=dev
+
+COPY src ./src
+COPY scripts ./scripts
+COPY opencv-worker/main.py ./opencv-worker/main.py
+
+RUN groupadd --system atlas \
+    && useradd --system --gid atlas --home-dir /app atlas \
+    && chown -R atlas:atlas /app
+USER atlas
+
+CMD ["npm", "run", "field:worker"]
